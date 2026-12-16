@@ -6,7 +6,7 @@ export interface SessionData {
 }
 
 export const sessionOptions: SessionOptions = {
-  password: process.env.SESSION_SECRET ?? 'hectoinno-dashboard-session-secret-2026',
+  password: process.env.SESSION_SECRET!,
   cookieName: 'hr-session',
   cookieOptions: {
     secure: process.env.NODE_ENV === 'production',
