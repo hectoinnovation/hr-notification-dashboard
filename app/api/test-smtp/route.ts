@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
   }
   try {
     const data = await unsealData<{ authenticated?: boolean }>(sealed, {
-      password: process.env.SESSION_SECRET ?? 'hectoinno-dashboard-session-secret-2026',
+      password: process.env.SESSION_SECRET!,
     })
     if (data.authenticated !== true) {
       return NextResponse.json({ error: 'Unauthorized — 세션이 유효하지 않습니다.' }, { status: 401 })
